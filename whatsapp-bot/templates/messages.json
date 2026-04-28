@@ -1,0 +1,61 @@
+{
+  "crowd_alert_critical": {
+    "name": "crowd_alert_critical",
+    "category": "ALERT_UPDATE",
+    "language": "en",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🔴 *Crowd Alert*\n\n{{1}} is at critical capacity. Please use an alternate ghat.\n\nNearest open ghat: {{2}} ({{3}} km)\n\nReply MAP for directions."
+      }
+    ]
+  },
+
+  "crowd_alert_critical_hi": {
+    "name": "crowd_alert_critical",
+    "category": "ALERT_UPDATE",
+    "language": "hi",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🔴 *भीड़ चेतावनी*\n\n{{1}} में बहुत भीड़ है। कृपया दूसरे घाट जाएँ।\n\nनिकटतम खाली घाट: {{2}} ({{3}} km)\n\nरास्ते के लिए MAP भेजें।"
+      }
+    ]
+  },
+
+  "sos_confirmation": {
+    "name": "sos_confirmation",
+    "category": "ACCOUNT_UPDATE",
+    "language": "en",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🆘 *SOS received*\n\nA responder is on the way.\nETA: {{1}} minutes\n\nDo not move from your current location.\n\nIncident ID: {{2}}"
+      }
+    ]
+  },
+
+  "lost_person_match": {
+    "name": "lost_person_match",
+    "category": "ACCOUNT_UPDATE",
+    "language": "en",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "✅ *Possible match found*\n\nPerson last seen at: {{1}}\nTime: {{2}}\nConfidence: {{3}}%\n\nA volunteer is being dispatched. Please stay where you are."
+      }
+    ]
+  },
+
+  "snan_reminder": {
+    "name": "snan_reminder",
+    "category": "MARKETING",
+    "language": "en",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🪔 *Reminder: {{1}} is tomorrow*\n\n📍 {{2}}\n🕐 Best time to bathe: {{3}}\n👥 Expected crowd: {{4}}\n\nTap MAP for live route."
+      }
+    ]
+  }
+}

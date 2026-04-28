@@ -1,0 +1,12 @@
+{
+  "name": "whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp Business API bot for Simhastha 2028",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js" },
+  "dependencies": {
+    "express": "^4.21.0",
+    "axios": "^1.7.0",
+    "@anthropic-ai/sdk": "^0.30.0"
+  }
+}

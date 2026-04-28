@@ -1,0 +1,192 @@
+# Bundled deployments for remaining microservices
+# Each follows the same pattern: Deployment + Service + HPA
+
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: alert-service, namespace: simhastha }
+spec:
+  replicas: 8
+  selector: { matchLabels: { app: alert-service } }
+  template:
+    metadata: { labels: { app: alert-service } }
+    spec:
+      containers:
+        - name: alert-service
+          image: simhastha/alert-service:1.0.0
+          ports: [{ containerPort: 8002 }]
+          env:
+            - { name: KAFKA_BROKERS, value: "kafka:9092" }
+            - { name: REDIS_URL, value: "redis://redis:6379" }
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits:   { cpu: 1000m, memory: 1Gi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: alert-service, namespace: simhastha }
+spec:
+  selector: { app: alert-service }
+  ports: [{ port: 8002, targetPort: 8002 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: navigation-service, namespace: simhastha }
+spec:
+  replicas: 6
+  selector: { matchLabels: { app: navigation-service } }
+  template:
+    metadata: { labels: { app: navigation-service } }
+    spec:
+      containers:
+        - name: navigation-service
+          image: simhastha/navigation-service:1.0.0
+          ports: [{ containerPort: 8003 }]
+          resources:
+            requests: { cpu: 200m, memory: 128Mi }
+            limits:   { cpu: 800m, memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: navigation-service, namespace: simhastha }
+spec:
+  selector: { app: navigation-service }
+  ports: [{ port: 8003, targetPort: 8003 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: medical-service, namespace: simhastha }
+spec:
+  replicas: 6
+  selector: { matchLabels: { app: medical-service } }
+  template:
+    metadata: { labels: { app: medical-service } }
+    spec:
+      containers:
+        - name: medical-service
+          image: simhastha/medical-service:1.0.0
+          ports: [{ containerPort: 8004 }]
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits:   { cpu: 800m, memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: medical-service, namespace: simhastha }
+spec:
+  selector: { app: medical-service }
+  ports: [{ port: 8004, targetPort: 8004 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: lost-found-service, namespace: simhastha }
+spec:
+  replicas: 4
+  selector: { matchLabels: { app: lost-found-service } }
+  template:
+    metadata: { labels: { app: lost-found-service } }
+    spec:
+      containers:
+        - name: lost-found-service
+          image: simhastha/lost-found-service:1.0.0
+          ports: [{ containerPort: 8005 }]
+          env:
+            - { name: ES_URL, value: "http://elasticsearch:9200" }
+          resources:
+            requests: { cpu: 500m, memory: 1Gi }
+            limits:   { cpu: 2000m, memory: 4Gi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: lost-found-service, namespace: simhastha }
+spec:
+  selector: { app: lost-found-service }
+  ports: [{ port: 8005, targetPort: 8005 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: transport-service, namespace: simhastha }
+spec:
+  replicas: 4
+  selector: { matchLabels: { app: transport-service } }
+  template:
+    metadata: { labels: { app: transport-service } }
+    spec:
+      containers:
+        - name: transport-service
+          image: simhastha/transport-service:1.0.0
+          ports: [{ containerPort: 8006 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: transport-service, namespace: simhastha }
+spec:
+  selector: { app: transport-service }
+  ports: [{ port: 8006, targetPort: 8006 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: notification-service, namespace: simhastha }
+spec:
+  replicas: 6
+  selector: { matchLabels: { app: notification-service } }
+  template:
+    metadata: { labels: { app: notification-service } }
+    spec:
+      containers:
+        - name: notification-service
+          image: simhastha/notification-service:1.0.0
+          ports: [{ containerPort: 8007 }]
+          envFrom:
+            - secretRef: { name: waba-credentials }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: notification-service, namespace: simhastha }
+spec:
+  selector: { app: notification-service }
+  ports: [{ port: 8007, targetPort: 8007 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: accommodation-service, namespace: simhastha }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: accommodation-service } }
+  template:
+    metadata: { labels: { app: accommodation-service } }
+    spec:
+      containers:
+        - name: accommodation-service
+          image: simhastha/accommodation-service:1.0.0
+          ports: [{ containerPort: 8008 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: accommodation-service, namespace: simhastha }
+spec:
+  selector: { app: accommodation-service }
+  ports: [{ port: 8008, targetPort: 8008 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: whatsapp-bot, namespace: simhastha }
+spec:
+  replicas: 6
+  selector: { matchLabels: { app: whatsapp-bot } }
+  template:
+    metadata: { labels: { app: whatsapp-bot } }
+    spec:
+      containers:
+        - name: whatsapp-bot
+          image: simhastha/whatsapp-bot:1.0.0
+          ports: [{ containerPort: 8010 }]
+          envFrom:
+            - secretRef: { name: waba-credentials }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: whatsapp-bot, namespace: simhastha }
+spec:
+  type: LoadBalancer
+  selector: { app: whatsapp-bot }
+  ports: [{ port: 80, targetPort: 8010 }]

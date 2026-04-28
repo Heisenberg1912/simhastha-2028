@@ -1,0 +1,51 @@
+# Camera configuration for Simhastha 2028
+# One entry per CCTV camera. Edge devices read this to know what to monitor.
+
+cameras:
+  - id: CAM_RAM_GHAT_01
+    rtsp_url: rtsp://10.0.1.101/stream1
+    ghat_id: ram_ghat
+    location:
+      name: "Ram Ghat - North Entrance"
+      lat: 23.18255
+      lng: 75.76820
+    monitored_area_sqm: 250
+    enabled_modules: [crowd_counter, crowd_flow, face_indexer]
+
+  - id: CAM_RAM_GHAT_02
+    rtsp_url: rtsp://10.0.1.102/stream1
+    ghat_id: ram_ghat
+    location:
+      name: "Ram Ghat - Bathing Steps"
+      lat: 23.18230
+      lng: 75.76815
+    monitored_area_sqm: 400
+    enabled_modules: [crowd_counter, crowd_flow, drowning_detector]
+
+  - id: CAM_TRIVENI_01
+    rtsp_url: rtsp://10.0.2.101/stream1
+    ghat_id: triveni_ghat
+    location:
+      name: "Triveni Ghat - Main"
+      lat: 23.18410
+      lng: 75.76910
+    monitored_area_sqm: 350
+    enabled_modules: [crowd_counter, crowd_flow, face_indexer]
+
+  - id: CAM_TENT_CITY_04
+    rtsp_url: rtsp://10.0.4.401/stream1
+    ghat_id: null
+    location:
+      name: "Tent City - Sector 4"
+      lat: 23.18300
+      lng: 75.77000
+    monitored_area_sqm: 1200
+    enabled_modules: [smoke_detector, anomaly_detector]
+
+# Global thresholds
+thresholds:
+  density_safe: 2.0
+  density_moderate: 4.0
+  density_critical: 6.0
+  counter_flow_panic_ratio: 0.3
+  drowning_seconds: 8

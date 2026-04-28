@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Simhastha 2028 · Ujjain</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:       #FDF6EE;
+  --bg2:      #F7EDE0;
+  --card:     #FFFFFF;
+  --card2:    #FFF8F2;
+  --border:   rgba(200,130,60,0.15);
+  --border2:  rgba(200,130,60,0.28);
+  --saffron:  #E85D00;
+  --saffron2: #FF7A20;
+  --gold:     #C98B00;
+  --gold2:    #F0A800;
+  --cream:    #FFF5E0;
+  --red:      #D93025;
+  --red-bg:   #FFF0EE;
+  --red-bdr:  rgba(217,48,37,0.25);
+  --green:    #1A7A45;
+  --green-bg: #F0FAF4;
+  --green-bdr:rgba(26,122,69,0.25);
+  --warn:     #B85C00;
+  --warn-bg:  #FFF8EC;
+  --warn-bdr: rgba(184,92,0,0.25);
+  --blue:     #1558B0;
+  --blue-bg:  #EEF4FF;
+  --blue-bdr: rgba(21,88,176,0.2);
+  --text:     #1E0E00;
+  --text2:    #3D2010;
+  --muted:    #8B6040;
+  --muted2:   #C4906A;
+  --shadow:   rgba(180,100,30,0.12);
+  --shadow2:  rgba(180,100,30,0.22);
+  --wa:       #128C7E;
+  --wa2:      #25D366;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* ── AMBIENT WARM LIGHT ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(255,160,60,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 90% 30%, rgba(255,120,20,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 70%, rgba(255,200,100,0.05) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── HEADER ── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(253,246,238,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border2);
+  box-shadow: 0 2px 16px var(--shadow);
+}
+
+.logo-row { display: flex; align-items: center; gap: 10px; }
+
+.om-badge {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--saffron), var(--gold2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 18px; color: white;
+  box-shadow: 0 4px 16px rgba(232,93,0,0.35);
+  animation: omGlow 3s ease-in-out infinite;
+}
+@keyframes omGlow {
+  0%,100% { box-shadow: 0 4px 16px rgba(232,93,0,0.35); }
+  50%      { box-shadow: 0 4px 28px rgba(232,93,0,0.6), 0 0 40px rgba(255,168,0,0.2); }
+}
+
+.logo-text { font-size: 18px; font-weight: 900; color: var(--text); letter-spacing: -0.3px; }
+.logo-text span { color: var(--saffron); }
+
+.live-chip {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--green-bg);
+  border: 1.5px solid var(--green-bdr);
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 800; color: var(--green);
+  letter-spacing: 0.5px;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); animation: blink 1.4s infinite;
+  box-shadow: 0 0 6px var(--green);
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* ── SCROLL BODY ── */
+.scroll-body {
+  position: relative; z-index: 1;
+  padding: 0 0 110px;
+  overflow-y: auto;
+  height: calc(100vh - 60px);
+}
+
+/* ── HERO ── */
+.hero {
+  margin: 14px 16px 0;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #7A2000 0%, #B84000 35%, #E86500 65%, #FF9B30 85%, #FFCA60 100%);
+  padding: 24px 22px 22px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 16px 50px rgba(200,80,0,0.28), 0 4px 12px rgba(200,80,0,0.15);
+}
+
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-om {
+  position: absolute; right: 16px; top: 10px;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 72px; color: rgba(255,255,255,0.1);
+  line-height: 1; pointer-events: none;
+  animation: floatOm 4s ease-in-out infinite;
+}
+@keyframes floatOm { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 20px; padding: 4px 12px;
+  font-size: 11px; font-weight: 800; color: white;
+  letter-spacing: 0.8px; margin-bottom: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.hero-title {
+  font-size: 27px; font-weight: 900;
+  color: white; line-height: 1.1;
+  letter-spacing: -0.5px; margin-bottom: 4px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.hero-sub {
+  font-size: 13px; color: rgba(255,255,255,0.8);
+  font-weight: 600; margin-bottom: 16px;
+}
+
+.hero-stats {
+  display: flex; gap: 8px;
+}
+
+.hero-stat {
+  flex: 1;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 16px;
+  padding: 10px 8px;
+  display: flex; flex-direction: column; gap: 3px;
+  text-align: center;
+}
+.hstat-val  { font-size: 18px; font-weight: 900; color: white; line-height: 1; }
+.hstat-lbl  { font-size: 9px; font-weight: 800; color: rgba(255,255,255,0.7); letter-spacing: 0.5px; }
+
+/* ── ALERT STRIPS ── */
+.alert-strip {
+  margin: 10px 16px 0;
+  border-radius: 18px;
+  padding: 13px 16px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 2px 12px var(--shadow);
+  border: 1.5px solid transparent;
+}
+.strip-danger { background: var(--red-bg);  border-color: var(--red-bdr);  }
+.strip-warn   { background: var(--warn-bg); border-color: var(--warn-bdr); }
+.strip-safe   { background: var(--green-bg);border-color: var(--green-bdr);}
+.strip-info   { background: var(--blue-bg); border-color: var(--blue-bdr); }
+
+.strip-icon  { font-size: 28px; flex-shrink: 0; }
+.strip-body  { flex: 1; }
+.strip-title { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.strip-sub   { font-size: 11px; font-weight: 600; margin-top: 2px; }
+.strip-danger .strip-sub { color: var(--red);   }
+.strip-warn   .strip-sub { color: var(--warn);  }
+.strip-safe   .strip-sub { color: var(--green); }
+.strip-info   .strip-sub { color: var(--blue);  }
+
+.strip-btn {
+  font-size: 12px; font-weight: 800;
+  padding: 8px 14px; border-radius: 12px; border: none;
+  cursor: pointer; font-family: 'Nunito', sans-serif;
+  white-space: nowrap; flex-shrink: 0;
+  transition: all 0.18s;
+}
+.strip-btn:active { transform: scale(0.94); }
+.strip-danger .strip-btn { background: var(--red);   color: white; }
+.strip-warn   .strip-btn { background: var(--warn);  color: white; }
+.strip-safe   .strip-btn { background: var(--green); color: white; }
+.strip-info   .strip-btn { background: var(--blue);  color: white; }
+
+/* ── SOS ── */
+.sos-card {
+  margin: 14px 16px 0;
+  background: linear-gradient(135deg, #8B0000, #C0182B, #E53935);
+  border-radius: 26px;
+  padding: 20px;
+  display: flex; align-items: center; gap: 16px;
+  cursor: pointer;
+  box-shadow: 0 12px 40px rgba(200,24,43,0.35), 0 4px 12px rgba(200,24,43,0.2);
+  border: 1.5px solid rgba(255,150,150,0.2);
+  transition: all 0.18s; position: relative; overflow: hidden;
+}
+.sos-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1), transparent 60%);
+}
+.sos-card:active { transform: scale(0.97); }
+
+.sos-emoji  { font-size: 50px; flex-shrink: 0; filter: drop-shadow(0 3px 10px rgba(0,0,0,0.3)); }
+.sos-info   { flex: 1; }
+.sos-big    { font-size: 21px; font-weight: 900; color: white; line-height: 1.1; }
+.sos-small  { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 600; margin-top: 4px; }
+.sos-ripple {
+  width: 50px; height: 50px; border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,0.4); flex-shrink: 0;
+  animation: ripple 1.6s ease-out infinite;
+}
+@keyframes ripple { 0%{transform:scale(0.6);opacity:1} 100%{transform:scale(1.9);opacity:0} }
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-size: 12px; font-weight: 800; color: var(--muted);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin: 22px 16px 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-label::after { content:''; flex:1; height:1px; background: var(--border2); }
+
+/* ── ICON GRID ── */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px; padding: 0 16px;
+}
+
+.icon-tile {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 18px 10px 14px;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 3px 14px var(--shadow);
+  min-height: 108px; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.icon-tile:active  { transform: scale(0.93); }
+.icon-tile:hover   { transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow2); }
+
+.tile-glyph { font-size: 38px; line-height: 1; }
+.tile-label { font-size: 12px; font-weight: 800; text-align: center; line-height: 1.25; }
+.tile-hint  { font-size: 10px; font-weight: 600; text-align: center; color: var(--muted2); }
+
+/* Color tiles */
+.t-nav  { background: linear-gradient(145deg,#EEF4FF,#E0EDFF); border-color: rgba(21,88,176,0.18); }
+.t-nav  .tile-label { color: var(--blue); }
+.t-med  { background: linear-gradient(145deg,#F0FAF4,#E2F6EA); border-color: rgba(26,122,69,0.18); }
+.t-med  .tile-label { color: var(--green); }
+.t-bus  { background: linear-gradient(145deg,#FFF4EC,#FFE8D6); border-color: rgba(232,93,0,0.2); }
+.t-bus  .tile-label { color: var(--saffron); }
+.t-stay { background: linear-gradient(145deg,#F5F0FF,#EDE4FF); border-color: rgba(120,60,200,0.18); }
+.t-stay .tile-label { color: #6030B0; }
+.t-lost { background: linear-gradient(145deg,#FFF0F4,#FFE0E8); border-color: rgba(200,30,60,0.18); }
+.t-lost .tile-label { color: #A0102A; }
+.t-water{ background: linear-gradient(145deg,#EEF9FF,#DEF3FF); border-color: rgba(0,120,180,0.18); }
+.t-water .tile-label{ color: #0070A8; }
+
+/* ── GHAT CARDS ── */
+.ghat-row {
+  display: flex; flex-direction: column;
+  gap: 12px; padding: 0 16px;
+}
+
+.ghat-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden; cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+.ghat-card:active { transform: scale(0.98); }
+.ghat-card:hover  { box-shadow: 0 10px 36px var(--shadow2); transform: translateY(-2px); }
+
+.ghat-vis {
+  height: 88px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.gvis-1 { background: linear-gradient(160deg,#FDDCBC,#F4A460,#C87035); }
+.gvis-2 { background: linear-gradient(160deg,#C8F0D8,#6EC98A,#2A9A55); }
+.gvis-3 { background: linear-gradient(160deg,#FDE8C0,#F0C060,#B88020); }
+.gvis-4 { background: linear-gradient(160deg,#C8E0F8,#70A8E8,#2060B8); }
+
+.gvis-scene {
+  font-size: 50px; z-index: 2;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.18));
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+@keyframes gentleFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+.gvis-shimmer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 30px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.25));
+}
+
+/* Status pill on vis */
+.status-pill-vis {
+  position: absolute; top: 10px; right: 10px;
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; gap: 5px;
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  z-index: 3;
+}
+.spill-red    { background: rgba(255,255,255,0.85); color: var(--red); }
+.spill-yellow { background: rgba(255,255,255,0.85); color: var(--warn); }
+.spill-green  { background: rgba(255,255,255,0.85); color: var(--green); }
+
+.pill-dot { width: 7px; height: 7px; border-radius: 50%; }
+.dot-red    { background: var(--red);   animation: dotPulse 1.4s infinite; }
+.dot-yellow { background: var(--warn); }
+.dot-green  { background: var(--green); }
+@keyframes dotPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.ghat-bottom {
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: white;
+}
+.ghat-name { font-size: 15px; font-weight: 800; color: var(--text); }
+.ghat-dist { font-size: 11px; font-weight: 600; color: var(--muted2); margin-top: 2px; }
+
+.crowd-tag {
+  display: flex; align-items: center; gap: 5px;
+  padding: 7px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 800;
+}
+.ctag-red    { background: var(--red-bg);   color: var(--red);   border: 1.5px solid var(--red-bdr);   }
+.ctag-yellow { background: var(--warn-bg);  color: var(--warn);  border: 1.5px solid var(--warn-bdr);  }
+.ctag-green  { background: var(--green-bg); color: var(--green); border: 1.5px solid var(--green-bdr); }
+
+.go-btn {
+  background: var(--green); color: white;
+  font-size: 13px; font-weight: 800;
+  padding: 9px 20px; border-radius: 20px;
+  border: none; cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 4px 16px rgba(26,122,69,0.3);
+  transition: all 0.18s;
+}
+.go-btn:active { transform: scale(0.93); }
+
+/* ── SNAN TIMELINE ── */
+.snan-timeline {
+  padding: 0 16px;
+  display: flex; flex-direction: column; gap: 0;
+  position: relative;
+}
+.snan-timeline::before {
+  content:''; position: absolute;
+  left: 37px; top: 26px; bottom: 26px; width: 2px;
+  background: linear-gradient(180deg, var(--saffron), var(--gold2), rgba(200,140,0,0.15));
+}
+
+.snan-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 8px 0; position: relative;
+}
+
+.snan-dot {
+  width: 50px; height: 50px; border-radius: 16px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0; z-index: 1;
+}
+.sd-done     { background: var(--green-bg); border: 1.5px solid var(--green-bdr); }
+.sd-today    { background: linear-gradient(135deg, var(--saffron), var(--gold2)); box-shadow: 0 6px 24px rgba(232,93,0,0.4); }
+.sd-upcoming { background: white; border: 1.5px solid var(--border2); }
+
+.sd-num { font-size: 15px; font-weight: 900; color: var(--text); line-height: 1; }
+.sd-mon { font-size: 9px;  font-weight: 800; color: var(--muted2); letter-spacing: 1px; }
+.sd-today .sd-num { color: white; }
+.sd-today .sd-mon { color: rgba(255,255,255,0.8); }
+
+.snan-card {
+  flex: 1; background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 18px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px var(--shadow);
+  transition: all 0.2s;
+}
+.snan-row-today .snan-card {
+  background: linear-gradient(135deg, #FFF4E8, #FFF0DA);
+  border-color: rgba(232,93,0,0.3);
+  box-shadow: 0 6px 24px rgba(232,93,0,0.15);
+}
+.snan-icon { font-size: 26px; flex-shrink: 0; }
+.snan-name { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.snan-en   { font-size: 10px; font-weight: 600; color: var(--muted2); margin-top: 2px; }
+
+.today-tag {
+  background: var(--saffron); color: white;
+  font-size: 10px; font-weight: 800;
+  padding: 4px 10px; border-radius: 10px;
+  letter-spacing: 0.5px; flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(232,93,0,0.35);
+  animation: tagGlow 2s ease-in-out infinite;
+}
+@keyframes tagGlow { 0%,100%{box-shadow:0 3px 10px rgba(232,93,0,0.35)} 50%{box-shadow:0 3px 20px rgba(232,93,0,0.6)} }
+
+/* ── WA CARD ── */
+.wa-card {
+  margin: 0 16px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #E8F8F2, #D8F5E8, #C8F0E0);
+  padding: 22px 20px;
+  box-shadow: 0 12px 40px rgba(18,140,126,0.2), 0 4px 12px rgba(18,140,126,0.1);
+  border: 1.5px solid rgba(18,140,126,0.2);
+}
+.wa-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.wa-emoji { font-size: 42px; }
+.wa-title { font-size: 19px; font-weight: 900; color: #0A5C50; }
+.wa-sub   { font-size: 12px; font-weight: 600; color: #3A8A7A; margin-top: 2px; }
+
+.wa-pills {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 14px;
+}
+.wa-pill {
+  background: rgba(255,255,255,0.7);
+  border: 1.5px solid rgba(18,140,126,0.2);
+  border-radius: 16px; padding: 11px 12px;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; transition: all 0.18s;
+  backdrop-filter: blur(8px);
+}
+.wa-pill:active { transform: scale(0.95); background: rgba(255,255,255,0.9); }
+.wp-icon  { font-size: 22px; }
+.wp-label { font-size: 13px; font-weight: 800; color: #0A5C50; line-height: 1.2; }
+.wp-sub   { font-size: 10px; font-weight: 600; color: #3A8A7A; }
+
+.wa-btn {
+  width: 100%;
+  background: var(--wa2);
+  color: white; border: none;
+  padding: 14px; border-radius: 18px;
+  font-size: 16px; font-weight: 900;
+  cursor: pointer; font-family: 'Nunito', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+  transition: all 0.18s;
+}
+.wa-btn:active { transform: scale(0.97); }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  background: rgba(253,246,238,0.97);
+  backdrop-filter: blur(24px);
+  border-top: 1.5px solid var(--border2);
+  display: flex; justify-content: space-around;
+  padding: 8px 8px 20px; z-index: 100;
+  box-shadow: 0 -4px 20px var(--shadow);
+}
+
+.bn {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; background: none; border: none;
+  padding: 4px 10px; border-radius: 16px;
+  flex: 1; transition: all 0.18s;
+}
+.bn:active { transform: scale(0.9); }
+
+.bn-wrap {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; transition: all 0.2s;
+}
+.bn.active .bn-wrap { background: rgba(232,93,0,0.1); }
+
+.bn-lbl { font-size: 10px; font-weight: 800; color: var(--muted2); }
+.bn.active .bn-lbl { color: var(--saffron); }
+
+/* ── MODAL ── */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(80,40,0,0.45);
+  backdrop-filter: blur(10px);
+  z-index: 500;
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+
+.modal-sheet {
+  background: var(--card);
+  border-radius: 32px 32px 0 0;
+  padding: 8px 20px 40px;
+  width: 100%; max-width: 430px;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 -8px 40px var(--shadow2);
+}
+.modal-bg.open .modal-sheet { transform: translateY(0); }
+
+.m-handle { width: 40px; height: 4px; background: var(--border2); border-radius: 2px; margin: 12px auto 20px; }
+.m-head   { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.m-icon   { font-size: 38px; }
+.m-title  { font-size: 24px; font-weight: 900; color: var(--text); }
+.m-sub    { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 18px; }
+
+.m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.m-tile {
+  border-radius: 20px; padding: 18px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer; border: 1.5px solid transparent;
+  transition: all 0.18s; box-shadow: 0 3px 12px var(--shadow);
+}
+.m-tile:active { transform: scale(0.93); }
+
+.m-tile-icon  { font-size: 38px; }
+.m-tile-label { font-size: 14px; font-weight: 900; text-align: center; line-height: 1.25; }
+.m-tile-sub   { font-size: 10px; font-weight: 700; text-align: center; }
+
+.mt-red    { background: var(--red-bg);   border-color: var(--red-bdr);   }
+.mt-red    .m-tile-label { color: var(--red); }
+.mt-red    .m-tile-sub   { color: var(--muted2); }
+.mt-green  { background: var(--green-bg); border-color: var(--green-bdr); }
+.mt-green  .m-tile-label { color: var(--green); }
+.mt-green  .m-tile-sub   { color: var(--muted2); }
+.mt-blue   { background: var(--blue-bg);  border-color: var(--blue-bdr);  }
+.mt-blue   .m-tile-label { color: var(--blue); }
+.mt-blue   .m-tile-sub   { color: var(--muted2); }
+.mt-orange { background: #FFF4EC;          border-color: rgba(232,93,0,0.2); }
+.mt-orange .m-tile-label { color: var(--saffron); }
+.mt-orange .m-tile-sub   { color: var(--muted2); }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; animation: pageIn 0.3s ease; }
+@keyframes pageIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 96px; left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--text2);
+  color: white;
+  padding: 11px 22px; border-radius: 30px;
+  font-size: 13px; font-weight: 700; z-index: 600;
+  opacity: 0; transition: all 0.3s;
+  pointer-events: none; white-space: nowrap;
+  box-shadow: 0 8px 28px var(--shadow2);
+  max-width: 90%; text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-row">
+    <div class="om-badge">ॐ</div>
+    <div class="logo-text">Simhastha <span>2028</span></div>
+  </div>
+  <div class="live-chip"><div class="live-dot"></div>LIVE</div>
+</div>
+
+<div class="scroll-body">
+
+  <!-- ══ HOME ══ -->
+  <div class="page active" id="pg-home">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-om">ॐ</div>
+      <div class="hero-tag">🪔 अमृत स्नान · Today</div>
+      <div class="hero-title">9 April 2028<br/>Ujjain, Madhya Pradesh</div>
+      <div class="hero-sub">Sacred Shipra River · Simhastha</div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hstat-val">39°C</div>
+          <div class="hstat-lbl">🌡️ TEMP</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hstat-val">2.1Cr</div>
+          <div class="hstat-lbl">👥 TODAY</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hstat-val">🟡</div>
+          <div class="hstat-lbl">CROWD</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOS -->
+    <div class="sos-card" onclick="openModal('sosModal')">
+      <div class="sos-emoji">🆘</div>
+      <div class="sos-info">
+        <div class="sos-big">Emergency Help</div>
+        <div class="sos-small">मदद चाहिए · Tap anytime</div>
+      </div>
+      <div class="sos-ripple"></div>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="alert-strip strip-danger">
+      <div class="strip-icon">🔴</div>
+      <div class="strip-body">
+        <div class="strip-title">Ram Ghat · बहुत भीड़</div>
+        <div class="strip-sub">Avoid now · use Triveni Ghat</div>
+      </div>
+      <button class="strip-btn" onclick="switchPage('ghats')">Map →</button>
+    </div>
+
+    <div class="alert-strip strip-safe">
+      <div class="strip-icon">🟢</div>
+      <div class="strip-body">
+        <div class="strip-title">Triveni Ghat · खाली है</div>
+        <div class="strip-sub">Clear · best time to bathe</div>
+      </div>
+      <button class="strip-btn" onclick="showToast('Opening directions…')">Go →</button>
+    </div>
+
+    <!-- QUICK TILES -->
+    <div class="sec-label">What do you need?</div>
+
+    <div class="icon-grid">
+      <div class="icon-tile t-nav" onclick="switchPage('ghats')">
+        <div class="tile-glyph">🧭</div>
+        <div class="tile-label">घाट जाना<br/>Navigate</div>
+      </div>
+      <div class="icon-tile t-med" onclick="showToast('Finding nearest medical camp…')">
+        <div class="tile-glyph">🏥</div>
+        <div class="tile-label">डॉक्टर<br/>Medical</div>
+      </div>
+      <div class="icon-tile t-bus" onclick="showToast('Loading shuttle tracker…')">
+        <div class="tile-glyph">🚌</div>
+        <div class="tile-label">बस · Shuttle</div>
+      </div>
+      <div class="icon-tile t-stay" onclick="showToast('Showing available stays…')">
+        <div class="tile-glyph">🏕️</div>
+        <div class="tile-label">रुकना<br/>Stay</div>
+      </div>
+      <div class="icon-tile t-lost" onclick="showToast('Opening lost & found…')">
+        <div class="tile-glyph">🔍</div>
+        <div class="tile-label">खो गया<br/>Lost Person</div>
+      </div>
+      <div class="icon-tile t-water" onclick="showToast('Finding free water…')">
+        <div class="tile-glyph">💧</div>
+        <div class="tile-label">पानी<br/>Free Water</div>
+      </div>
+    </div>
+
+    <!-- WA -->
+    <div class="sec-label">Stay Connected</div>
+    <div class="wa-card">
+      <div class="wa-top">
+        <div class="wa-emoji">📲</div>
+        <div>
+          <div class="wa-title">WhatsApp Help</div>
+          <div class="wa-sub">No app needed · बिना App के</div>
+        </div>
+      </div>
+      <div class="wa-pills">
+        <div class="wa-pill" onclick="showToast('SOS bot opening…')">
+          <div class="wp-icon">🆘</div>
+          <div><div class="wp-label">SOS</div><div class="wp-sub">Emergency</div></div>
+        </div>
+        <div class="wa-pill" onclick="showToast('Alert channel opening…')">
+          <div class="wp-icon">🔔</div>
+          <div><div class="wp-label">ALERTS</div><div class="wp-sub">Live updates</div></div>
+        </div>
+        <div class="wa-pill" onclick="showToast('Lost & found bot opening…')">
+          <div class="wp-icon">🔍</div>
+          <div><div class="wp-label">LOST</div><div class="wp-sub">खोया-पाया</div></div>
+        </div>
+        <div class="wa-pill" onclick="showToast('Shuttle info opening…')">
+          <div class="wp-icon">🚌</div>
+          <div><div class="wp-label">BUS</div><div class="wp-sub">Shuttle times</div></div>
+        </div>
+      </div>
+      <button class="wa-btn" onclick="showToast('Opening WhatsApp…')">
+        📲 &nbsp; Connect on WhatsApp
+      </button>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- ══ GHATS ══ -->
+  <div class="page" id="pg-ghats">
+    <div class="sec-label" style="margin-top:16px">Live Ghat Status · घाट</div>
+    <div class="ghat-row">
+
+      <div class="ghat-card">
+        <div class="ghat-vis gvis-1">
+          <div class="gvis-scene">🌊</div>
+          <div class="gvis-shimmer"></div>
+          <div class="status-pill-vis spill-red">
+            <div class="pill-dot dot-red"></div>भीड़
+          </div>
+        </div>
+        <div class="ghat-bottom">
+          <div>
+            <div class="ghat-name">राम घाट · Ram Ghat</div>
+            <div class="ghat-dist">0.3 km away</div>
+          </div>
+          <div class="crowd-tag ctag-red">🔴 बहुत भीड़</div>
+        </div>
+      </div>
+
+      <div class="ghat-card">
+        <div class="ghat-vis gvis-2">
+          <div class="gvis-scene">🌿</div>
+          <div class="gvis-shimmer"></div>
+          <div class="status-pill-vis spill-green">
+            <div class="pill-dot dot-green"></div>खाली
+          </div>
+        </div>
+        <div class="ghat-bottom">
+          <div>
+            <div class="ghat-name">त्रिवेणी · Triveni Ghat</div>
+            <div class="ghat-dist">0.8 km away</div>
+          </div>
+          <button class="go-btn" onclick="showToast('Opening directions to Triveni Ghat…')">जाएँ Go →</button>
+        </div>
+      </div>
+
+      <div class="ghat-card">
+        <div class="ghat-vis gvis-3">
+          <div class="gvis-scene">🛕</div>
+          <div class="gvis-shimmer"></div>
+          <div class="status-pill-vis spill-yellow">
+            <div class="pill-dot dot-yellow"></div>थोड़ी भीड़
+          </div>
+        </div>
+        <div class="ghat-bottom">
+          <div>
+            <div class="ghat-name">मंगलनाथ · Mangalnath</div>
+            <div class="ghat-dist">1.2 km away</div>
+          </div>
+          <div class="crowd-tag ctag-yellow">🟡 थोड़ी</div>
+        </div>
+      </div>
+
+      <div class="ghat-card">
+        <div class="ghat-vis gvis-4">
+          <div class="gvis-scene">🪔</div>
+          <div class="gvis-shimmer"></div>
+          <div class="status-pill-vis spill-green">
+            <div class="pill-dot dot-green"></div>खाली
+          </div>
+        </div>
+        <div class="ghat-bottom">
+          <div>
+            <div class="ghat-name">दत्त अखाड़ा · Datta Akhara</div>
+            <div class="ghat-dist">1.5 km away</div>
+          </div>
+          <button class="go-btn" onclick="showToast('Opening directions to Datta Akhara…')">जाएँ Go →</button>
+        </div>
+      </div>
+
+    </div>
+    <div style="height:16px"></div>
+  </div>
+
+  <!-- ══ SNAN ══ -->
+  <div class="page" id="pg-snan">
+    <div class="sec-label" style="margin-top:16px">Sacred Bath Dates · स्नान</div>
+    <div class="snan-timeline">
+
+      <div class="snan-row">
+        <div class="snan-dot sd-done">
+          <div class="sd-num" style="color:var(--green);font-size:18px">✓</div>
+          <div class="sd-mon">MAR</div>
+        </div>
+        <div class="snan-card">
+          <div class="snan-icon">✅</div>
+          <div><div class="snan-name">चैत्र पूर्णिमा</div><div class="snan-en">27 March · Opening Snan</div></div>
+        </div>
+      </div>
+
+      <div class="snan-row snan-row-today">
+        <div class="snan-dot sd-today">
+          <div class="sd-num">9</div>
+          <div class="sd-mon">APR</div>
+        </div>
+        <div class="snan-card">
+          <div class="snan-icon">🪔</div>
+          <div style="flex:1"><div class="snan-name">चैत्र अमावस्या</div><div class="snan-en">1st Amrit Snan</div></div>
+          <div class="today-tag">आज</div>
+        </div>
+      </div>
+
+      <div class="snan-row">
+        <div class="snan-dot sd-upcoming">
+          <div class="sd-num">27</div>
+          <div class="sd-mon">APR</div>
+        </div>
+        <div class="snan-card">
+          <div class="snan-icon">🪔</div>
+          <div><div class="snan-name">वैशाख पूर्णिमा</div><div class="snan-en">2nd Amrit Snan</div></div>
+        </div>
+      </div>
+
+      <div class="snan-row">
+        <div class="snan-dot sd-upcoming">
+          <div class="sd-num">8</div>
+          <div class="sd-mon">MAY</div>
+        </div>
+        <div class="snan-card">
+          <div class="snan-icon">🪔</div>
+          <div><div class="snan-name">वैशाख अमावस्या</div><div class="snan-en">3rd Amrit Snan</div></div>
+        </div>
+      </div>
+
+      <div class="snan-row">
+        <div class="snan-dot sd-upcoming">
+          <div class="sd-num">27</div>
+          <div class="sd-mon">MAY</div>
+        </div>
+        <div class="snan-card">
+          <div class="snan-icon">🛕</div>
+          <div><div class="snan-name">ज्येष्ठ पूर्णिमा</div><div class="snan-en">Closing Snan · 27 May</div></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="height:16px"></div>
+  </div>
+
+  <!-- ══ ALERTS ══ -->
+  <div class="page" id="pg-alerts">
+    <div class="sec-label" style="margin-top:16px">Live Alerts · सूचना</div>
+    <div style="display:flex;flex-direction:column;gap:10px;padding:0 16px">
+
+      <div class="alert-strip strip-danger" style="border-radius:20px">
+        <div class="strip-icon">🚨</div>
+        <div class="strip-body">
+          <div class="strip-title">Ram Ghat · Critical Crowd</div>
+          <div class="strip-sub">90% full · Avoid now</div>
+        </div>
+        <button class="strip-btn" onclick="showToast('Showing alternate route…')">Route →</button>
+      </div>
+
+      <div class="alert-strip strip-warn" style="border-radius:20px">
+        <div class="strip-icon">🌡️</div>
+        <div class="strip-body">
+          <div class="strip-title">Heat 39°C · गर्मी</div>
+          <div class="strip-sub">Free water at Sector 4 & 7B</div>
+        </div>
+        <button class="strip-btn" onclick="showToast('Finding water points…')">💧 Find</button>
+      </div>
+
+      <div class="alert-strip strip-safe" style="border-radius:20px">
+        <div class="strip-icon">🟢</div>
+        <div class="strip-body">
+          <div class="strip-title">Triveni Ghat · Clear</div>
+          <div class="strip-sub">Good time to bathe now</div>
+        </div>
+        <button class="strip-btn" onclick="showToast('Opening directions…')">Go →</button>
+      </div>
+
+      <div class="alert-strip strip-info" style="border-radius:20px">
+        <div class="strip-icon">🚌</div>
+        <div class="strip-body">
+          <div class="strip-title">Zone 3 Shuttle</div>
+          <div class="strip-sub">Every 5 min · No walking needed</div>
+        </div>
+        <button class="strip-btn" onclick="showToast('Opening shuttle tracker…')">Track →</button>
+      </div>
+
+      <div class="alert-strip strip-safe" style="border-radius:20px">
+        <div class="strip-icon">💊</div>
+        <div class="strip-body">
+          <div class="strip-title">Medical Camp 7B · Open</div>
+          <div class="strip-sub">Free treatment · 24×7</div>
+        </div>
+        <button class="strip-btn" onclick="showToast('Getting directions to camp…')">Find →</button>
+      </div>
+
+    </div>
+    <div style="height:16px"></div>
+  </div>
+
+</div><!-- /scroll-body -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bn active" id="bn-home" onclick="switchPage('home')">
+    <div class="bn-wrap">🏠</div>
+    <div class="bn-lbl">होम</div>
+  </button>
+  <button class="bn" id="bn-ghats" onclick="switchPage('ghats')">
+    <div class="bn-wrap">🌊</div>
+    <div class="bn-lbl">घाट</div>
+  </button>
+  <button class="bn" id="bn-snan" onclick="switchPage('snan')">
+    <div class="bn-wrap">🛕</div>
+    <div class="bn-lbl">स्नान</div>
+  </button>
+  <button class="bn" id="bn-alerts" onclick="switchPage('alerts')">
+    <div class="bn-wrap">🔔</div>
+    <div class="bn-lbl">अलर्ट</div>
+  </button>
+  <button class="bn" id="bn-wa" onclick="openModal('waModal')">
+    <div class="bn-wrap">📲</div>
+    <div class="bn-lbl">WhatsApp</div>
+  </button>
+</div>
+
+<!-- SOS MODAL -->
+<div class="modal-bg" id="sosModal" onclick="closeModals()">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="m-handle"></div>
+    <div class="m-head">
+      <span class="m-icon">🆘</span>
+      <span class="m-title">Emergency · मदद</span>
+    </div>
+    <div class="m-sub">Tap what you need · जो चाहिए दबाएँ</div>
+    <div class="m-grid">
+      <button class="m-tile mt-red" onclick="showToast('📞 Calling 1077…')">
+        <div class="m-tile-icon">📞</div>
+        <div class="m-tile-label">फोन करें<br/>Call 1077</div>
+      </button>
+      <button class="m-tile mt-green" onclick="showToast('🏥 Finding doctor…')">
+        <div class="m-tile-icon">🏥</div>
+        <div class="m-tile-label">डॉक्टर<br/>Medical</div>
+      </button>
+      <button class="m-tile mt-blue" onclick="showToast('👮 Alerting police…')">
+        <div class="m-tile-icon">👮</div>
+        <div class="m-tile-label">पुलिस<br/>Police</div>
+      </button>
+      <button class="m-tile mt-orange" onclick="showToast('🔍 Opening lost & found…')">
+        <div class="m-tile-icon">🔍</div>
+        <div class="m-tile-label">खो गया<br/>Lost Person</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- WA MODAL -->
+<div class="modal-bg" id="waModal" onclick="closeModals()">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="m-handle"></div>
+    <div class="m-head">
+      <span class="m-icon">📲</span>
+      <span class="m-title">WhatsApp</span>
+    </div>
+    <div class="m-sub">No app needed · बिना App के</div>
+    <div class="m-grid">
+      <button class="m-tile mt-green" onclick="showToast('Joining alert channel…')">
+        <div class="m-tile-icon">📢</div>
+        <div class="m-tile-label">अलर्ट पाएँ<br/>Get Alerts</div>
+      </button>
+      <button class="m-tile mt-red" onclick="showToast('SOS bot opening…')">
+        <div class="m-tile-icon">🆘</div>
+        <div class="m-tile-label">SOS Bot<br/>Emergency</div>
+      </button>
+      <button class="m-tile" style="background:#F8F0FF;border-color:rgba(120,60,200,0.2)" onclick="showToast('Lost & found opening…')">
+        <div class="m-tile-icon">🔍</div>
+        <div class="m-tile-label" style="color:#6030B0">खोया-पाया<br/>Lost & Found</div>
+      </button>
+      <button class="m-tile mt-blue" onclick="showToast('Sharing location…')">
+        <div class="m-tile-icon">👨‍👩‍👧</div>
+        <div class="m-tile-label">परिवार<br/>Share Location</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+function switchPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pg-' + name)?.classList.add('active');
+  document.getElementById('bn-' + name)?.classList.add('active');
+  document.querySelector('.scroll-body').scrollTop = 0;
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('open')); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(12px)'; }, 2500);
+}
+</script>
+</body>
+</html>

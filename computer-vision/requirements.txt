@@ -1,0 +1,18 @@
+# Production: install on edge devices (NVIDIA Jetson)
+ultralytics==8.3.0           # YOLOv8
+opencv-python==4.10.0.84
+numpy==2.1.0
+torch>=2.4.0
+torchvision>=0.19.0
+
+# Face recognition
+insightface==0.7.3
+onnxruntime-gpu==1.19.0      # use onnxruntime for CPU-only
+
+# Streaming
+kafka-python==2.0.2
+elasticsearch==8.15.0
+
+# Utilities
+pillow==10.4.0
+scipy==1.14.0

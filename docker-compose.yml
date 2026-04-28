@@ -1,0 +1,177 @@
+version: '3.9'
+
+services:
+  # ─── DATABASES ───
+  postgres:
+    image: postgres:15-alpine
+    container_name: simhastha-postgres
+    environment:
+      POSTGRES_DB: simhastha
+      POSTGRES_USER: simhastha
+      POSTGRES_PASSWORD: dev_password_change_in_prod
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U simhastha"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: simhastha-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  mongodb:
+    image: mongo:7
+    container_name: simhastha-mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: simhastha
+      MONGO_INITDB_ROOT_PASSWORD: dev_password_change_in_prod
+    volumes:
+      - mongo_data:/data/db
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    container_name: simhastha-es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+
+  # ─── MESSAGING ───
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: simhastha-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: simhastha-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # ─── API GATEWAY ───
+  api-gateway:
+    build: ./backend/api-gateway
+    container_name: simhastha-gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    environment:
+      REDIS_URL: redis://redis:6379
+
+  # ─── MICROSERVICES ───
+  crowd-service:
+    build: ./backend/services/crowd-service
+    container_name: simhastha-crowd
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://simhastha:dev_password_change_in_prod@postgres:5432/simhastha
+      KAFKA_BROKERS: kafka:9092
+      REDIS_URL: redis://redis:6379
+
+  alert-service:
+    build: ./backend/services/alert-service
+    container_name: simhastha-alert
+    depends_on:
+      - kafka
+      - redis
+    environment:
+      KAFKA_BROKERS: kafka:9092
+      REDIS_URL: redis://redis:6379
+
+  navigation-service:
+    build: ./backend/services/navigation-service
+    container_name: simhastha-nav
+    depends_on:
+      - redis
+    environment:
+      REDIS_URL: redis://redis:6379
+
+  medical-service:
+    build: ./backend/services/medical-service
+    container_name: simhastha-medical
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://simhastha:dev_password_change_in_prod@postgres:5432/simhastha
+
+  lost-found-service:
+    build: ./backend/services/lost-found-service
+    container_name: simhastha-lost
+    depends_on:
+      - elasticsearch
+      - mongodb
+    environment:
+      ES_URL: http://elasticsearch:9200
+      MONGO_URL: mongodb://simhastha:dev_password_change_in_prod@mongodb:27017
+
+  notification-service:
+    build: ./backend/services/notification-service
+    container_name: simhastha-notify
+    depends_on:
+      - kafka
+    environment:
+      KAFKA_BROKERS: kafka:9092
+
+  # ─── FRONTEND ───
+  frontend:
+    build: ./frontend
+    container_name: simhastha-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+
+  admin-dashboard:
+    build: ./admin-dashboard
+    container_name: simhastha-admin
+    ports:
+      - "3001:3001"
+    depends_on:
+      - api-gateway
+
+  # ─── WHATSAPP BOT ───
+  whatsapp-bot:
+    build: ./whatsapp-bot
+    container_name: simhastha-wabot
+    depends_on:
+      - api-gateway
+    environment:
+      WABA_TOKEN: ${WABA_TOKEN:-your_token_here}
+      WABA_PHONE_ID: ${WABA_PHONE_ID:-your_phone_id_here}
+
+volumes:
+  postgres_data:
+  redis_data:
+  mongo_data:
+  es_data:
